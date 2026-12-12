@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinkiro Kaibutsu — Dünyanın Çürümüş Yüzü</title>
+<meta name="description" content="Shinkiro Kaibutsu (Mirage) karakter hikâyesi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100e0e'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23b3121f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0b0b;--paper:#ece7de;--ash:#8d8780;--blood:#b3121f;--panel:#171414;
+--jp:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;--tx:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:21px/1.75 var(--tx);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blood);outline-offset:3px}
+
+/* checker scarf */
+.checker{height:36px;background:conic-gradient(var(--paper) 25%,var(--ink) 0 50%,var(--paper) 0 75%,var(--ink) 0) 0 0/36px 36px;background-size:18px 18px;height:18px;border-block:0}
+.checker.thick{height:36px;background-size:36px 36px}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;text-align:center;cursor:pointer}
+#gate .seal{width:120px;margin:0 auto 28px}
+#gate p{font-size:19px;color:var(--ash);letter-spacing:.08em}
+#gate button{all:unset;cursor:pointer;display:block;margin:0 auto}
+#scarf{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;
+background:conic-gradient(var(--paper) 25%,var(--ink) 0 50%,var(--paper) 0 75%,var(--ink) 0) 0 0/90px 90px;clip-path:inset(0 100% 0 0)}
+#scarf.go{display:block;animation:wipe 1.5s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}45%{clip-path:inset(0 0 0 0)}55%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+
+/* hero */
+.hero{min-height:100svh;position:relative;display:grid;align-content:end;padding:0 6vw 9vh;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;opacity:.8;filter:contrast(1.15)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 4%,transparent 60%),linear-gradient(90deg,var(--ink) 0,transparent 55%)}
+.hero>*{position:relative;z-index:2}
+.hero .kanji{font:800 clamp(90px,22vw,300px)/.9 var(--jp);color:transparent;-webkit-text-stroke:2px var(--paper);letter-spacing:-.02em}
+.hero h1{font:600 clamp(32px,6vw,76px)/1.05 var(--jp);margin-top:18px}
+.hero .sub{color:var(--ash);font-size:23px;margin-top:6px}
+.hero q{display:block;margin-top:34px;max-width:30ch;font-style:italic;font-size:clamp(22px,3vw,32px);line-height:1.4;quotes:"“" "”";border-left:3px solid var(--blood);padding-left:18px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px 22px;align-items:center;padding:10px 6vw;background:rgba(13,11,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid #2a2525;font-size:17px;flex-wrap:wrap}
+nav svg{width:30px;height:30px;margin-right:auto}
+nav a{text-decoration:none;color:var(--ash)}nav a:hover{color:var(--paper)}
+#mus{all:unset;cursor:pointer;color:var(--ash);font-size:17px;border:1px solid #3a3333;padding:2px 12px;border-radius:99px}
+#mus[aria-pressed=true]{color:var(--paper);border-color:var(--blood)}
+
+/* file */
+.file{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:6vw;padding:12vh 6vw;max-width:1200px;margin:auto;align-items:start}
+.file img{border:1px solid #333;transform:rotate(-1.5deg)}
+.file h2{font:800 clamp(28px,4vw,46px)/1.1 var(--jp);margin-bottom:22px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 26px}
+dt{color:var(--blood);font-weight:600}dd{color:var(--paper)}
+@media(max-width:760px){.file{grid-template-columns:1fr}}
+
+/* story */
+main{max-width:720px;margin:auto;padding:6vh 6vw 10vh}
+.chap{margin-top:12vh}
+.chap h2{font:800 clamp(28px,4.4vw,44px)/1.15 var(--jp);margin-bottom:8px}
+.chap .no{font:600 56px/1 var(--jp);color:var(--blood)}
+.chap p{margin-top:1.2em}
+.chap p.cut{text-align:center;color:var(--blood);letter-spacing:.5em;margin:1.6em 0 0}
+.line{font-style:italic;font-size:1.25em;border-left:3px solid var(--blood);padding-left:18px;margin:1.6em 0 0}
+.fig{margin:10vh -6vw 0}
+.fig img{width:100%;max-height:70vh;object-fit:cover;filter:contrast(1.1)}
+.fig figcaption{font-size:16px;color:var(--ash);padding:8px 6vw 0}
+.final{font:800 clamp(30px,5vw,56px)/1.15 var(--jp);margin-top:2em;text-align:center}
+
+footer{padding:7vh 6vw 9vh;text-align:center;color:var(--ash);font-size:16px}
+footer svg{width:64px;margin:0 auto 14px}
+@media(prefers-reduced-motion:reduce){#scarf.go{animation-duration:.01s}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Logo (SVG symbol): hanko mühür + kareli atkı + 怪物 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="54" fill="#b3121f"/>
+<circle cx="60" cy="60" r="54" fill="none" stroke="#ece7de" stroke-width="2" stroke-dasharray="0"/>
+<clipPath id="lc"><circle cx="60" cy="60" r="54"/></clipPath>
+<g clip-path="url(#lc)" fill="#0d0b0b"><path d="M0 86h120v34H0z"/></g>
+<g clip-path="url(#lc)" fill="#ece7de">
+<rect x="0" y="86" width="12" height="12"/><rect x="24" y="86" width="12" height="12"/><rect x="48" y="86" width="12" height="12"/><rect x="72" y="86" width="12" height="12"/><rect x="96" y="86" width="12" height="12"/>
+<rect x="12" y="98" width="12" height="12"/><rect x="36" y="98" width="12" height="12"/><rect x="60" y="98" width="12" height="12"/><rect x="84" y="98" width="12" height="12"/><rect x="108" y="98" width="12" height="12"/></g>
+<text x="60" y="76" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="52" fill="#ece7de" letter-spacing="-4">怪物</text>
+</symbol></defs></svg>
+
+<div id="gate" role="button" tabindex="0" aria-label="Girmek için dokun">
+  <div><svg class="seal" viewBox="0 0 120 120"><use href="#logo"/></svg>
+  <p>Girmek için dokun · müzik açılacak</p></div>
+</div>
+<div id="scarf"></div>
+
+<header class="hero">
+  <img src="img/mirage1.png" alt="Shinkiro Kaibutsu, kareli atkılı, yan bakan portre">
+  <div class="kanji" aria-hidden="true">怪物</div>
+  <h1>Shinkiro Kaibutsu</h1>
+  <p class="sub">Mirage · Dünyanın Çürümüş Yüzü</p>
+  <q>Sizin adaletiniz umrumda değil, umrumda olan benim adaletim..</q>
+</header>
+<div class="checker thick"></div>
+
+<nav>
+  <svg viewBox="0 0 120 120" aria-label="Logo"><use href="#logo"/></svg>
+  <a href="#dosya">Dosya</a><a href="#b1">I</a><a href="#b2">II</a><a href="#b3">III</a><a href="#b4">IV</a><a href="#b5">V</a>
+  <button id="mus" aria-pressed="false">Müzik: kapalı</button>
+</nav>
+
+<section class="file" id="dosya">
+  <img src="img/mirage3.png" alt="Shinkiro, gözleri kapalı, sakura yaprakları arasında">
+  <div>
+    <h2>Kaibutsu Ailesinin Sessiz Çocuğu</h2>
+    <dl>
+      <dt>Ad</dt><dd>Shinkiro Kaibutsu</dd>
+      <dt>Takma ad</dt><dd>Mirage</dd>
+      <dt>Köken</dt><dd>Japonya, sisli kırsal · Kaibutsu ailesinin ikinci çocuğu</dd>
+      <dt>Bağlılık</dt><dd>Avcı Birliği</dd>
+      <dt>Amaç</dt><dd>Adaleti kendi elinde toplamak</dd>
+      <dt>Tutum</dt><dd>Duygusuz, hesapçı, herkese göre başka bir yüz</dd>
+    </dl>
+  </div>
+</section>
+
+<main>
+<article class="chap" id="b1">
+<div class="no">I</div><h2>Kaibutsu Ailesinin Sessiz Çocuğu</h2>
+<p>Shinkiro Kaibutsu, Japonya'nın sisli kırsalında, eski soyluluk geleneklerini hâlâ yaşatan Kaibutsu ailesinin ikinci çocuğu olarak dünyaya gelmişti. Ailesi, nesiller boyunca hukukçular, askerler ve kiliseye bağlı önemli askeri birlik görevlileri yetiştirmişti. Kaibutsu soyadı, Shinkiro'nun doğduğu mahalle çevresinde saygıyla anılırdı. Ancak bu saygınlığın ardında, kusursuzluk takıntısıyla yaşayan bir ailenin acımasız düzeni yatıyordu.</p>
+<p>Shinkiro, doğduğu günden itibaren diğer çocuklardan farklıydı. Ağladığında onu susturmak zor olmuyordu; çünkü çoğu zaman ağlamıyordu bile. Acı çektiğinde yüzü değişmiyor, kendisine bağırıldığında korkuyla geri çekilmiyor, bir yakınının ölümünü öğrendiğinde tepki vermekten âcizmişçesine sadece bakıyordu... Duygusuzca bakıyordu. Ailesi başlangıçta bunu soğukkanlılık olarak değerlendirdi. Babası, oğlunun ileride büyük bir asker veya devlet adamı olabileceğine inanıyordu; korkusuz bir asker... Annesi ise onun içinde bir şeylerin eksik olduğunu düşünüyordu.</p>
+<p>Shinkiro büyüdükçe bu farklılık daha belirgin hâle geldi. İnsanlarla konuşmayı öğrenmişti. Gülümsemenin ne zaman yapılması gerektiğini, üzüntü karşısında hangi sözlerin söyleneceğini, birinin öfkesiyle nasıl başa çıkılacağını herkesten daha iyi biliyordu. Fakat bunları hissettiği için değil, insanların kendisinden ne beklediğini gözlemlediği için yapıyordu.</p>
+<p>Bir hizmetçi öldüğünde babası ona yas tutması gerektiğini söyledi. Shinkiro, cenazede diğer aile üyeleriyle birlikte başını eğdi. Ardından babasına dönüp ölen hizmetçinin aileye olan katkısını ve yerine alınacak kişinin maliyetini sordu. Babası o gün ilk defa oğlunun yüzüne uzun uzun baktı... Shinkiro henüz on yaşındaydı. Bunları nereden biliyordu bu velet?... Babası o an ürktü. Shinkiro daha o yaşta, insanların kendisinden ne sakladığını ve onların değersizliğini anlamaya başlamıştı.</p>
+</article>
+
+<article class="chap" id="b2">
+<div class="no">II</div><h2>İlk Adaletsizlik</h2>
+<p>Kaibutsu ailesinin yönetimindeki tarım alanlarında çalışan insanların hayatı, dışarıdan göründüğünden çok daha zordu. Soylu aileler arasındaki anlaşmalar, çalışanların hayatlarından daha değerliydi. Bir lordun adamları bir köylüyü dövdüğünde olay örtbas edilir, bir hizmetçi efendisinin sırrını öğrendiğinde ortadan kaybolurdu. Bunların tamamı ailenin itibarını korumak adına yapılırdı.</p>
+<p>Shinkiro, babasının çalışma odasında tesadüfen bulduğu belgeler sayesinde bu düzenin farkına vardı. Belgelerde, yıllar önce bir köyde çıkan yangının sorumluluğunun masum bir aileye yüklendiği yazıyordu. Gerçek suçlular, Kaibutsu ailesinin müttefikleriydi. Mahkeme kararları değiştirilmiş, tanıklar susturulmuş ve olayın üzeri kapatılmıştı. Babasının yıllardır anlattığı adalet anlayışı bir yalandan ibaretti. O gece babasıyla baş başa kaldığı ilk an konuştu.</p>
+<p class="line">“Suçsuz olduklarını biliyordunuz. Peki, neden onları cezalandırdınız?”</p>
+<p>Babası, bunun bir ailenin geleceğini korumak için gerekli olduğunu söyleyip durdu. Dünyanın her zaman adil olmadığını, bazen büyük bir iyiliği korumak adına küçük kötülüklerin yapılması gerektiğini anlattı... Shinkiro cevap vermedi. Çünkü o anda babasının sözlerindeki açık çelişkiyi bulmuştu. Eğer adalet, gücü elinde bulunduranların kendi çıkarları için değiştirebildiği bir şeyse, adaletin kendisi güvenilir değildi. İnsanlar haklı oldukları için değil, güçlü oldukları için haklı duruma geçiyordu. Bir suçun yanlış olması değil, suçlunun kim olduğu belirleyiciydi; isterse bir vampir bile gücünü kullanarak kazanabilirdi...</p>
+<p>Mirage bu düşünceyi zihninde yıllarca taşıyacaktı. Fakat vardığı sonuç, babasının beklediğinden çok daha korkunç ve sadistçe bir sonuçtu... Shinkiro adaleti herkes için eşit hâle getirmek istemiyordu; yalnızca kendisi gibi üstün, iyi kalpli kişilerin elde edebileceği bir adaleti en baştan dizerek kendi elinde toplamak istiyordu.</p>
+<p>İnsanların kararlarına, arzularına ve vicdanlarına güvenmiyordu. Çünkü insanlar çıkarları değiştiğinde doğrularını da değiştirebiliyordu... Sadece birkaç metal parçasıyla hem de. Ona göre çözüm, insanların daha iyi olmasını beklemek değildi. Çözüm, yanlış yapabilecek insanları ve iblisleri tamamen ortadan kaldırabilecek bir düzen kurmaktı...</p>
+</article>
+</main>
+
+<figure class="fig" style="max-width:none;margin:0"><img src="img/mirage2.png" alt="Shinkiro çılgın bir gülümsemeyle saldırıya geçerken" style="max-height:80vh;object-fit:cover;margin:auto"><figcaption style="text-align:center">Maske düştüğünde.</figcaption></figure>
+
+<main style="padding-top:0">
+<article class="chap" id="b3">
+<div class="no">III</div><h2>Acısız Ders Diye Bir Şey Yoktur</h2>
+<p>Shinkiro on dört yaşına geldiğinde Kaibutsu ailesi, komşu toprakların kontrolü için yürütülen gizli bir mücadeleye dâhil oldu. Rakip bir aile, Kaibutsu'ların eski suçlarını açığa çıkarmakla tehdit ediyordu. Babası bu tehdidi ortadan kaldırmak için kendi adamlarından birini görevlendirdi. Plan başarısız oldu. Görevli adam yakalandı ve sorgu sırasında Valentine ailesinin adını verdi. Karşı taraf bunun üzerine Valentine malikânesine baskın düzenledi. Çatışma kısa sürdü; aile muhafızları hazırlıksız yakalanmıştı. Koridorlarda yankılanan silah sesleri, parçalanan kapılar ve birbirine karışan emirler arasında Shinkiro, hayatında ilk defa ölümün ne kadar hızlı gerçekleşebildiğini gördü. Ailesinden bazıları o gece hayatını kaybetti. Babası ise yaralı hâlde yakalandı...</p>
+<p>Shinkiro, saklandığı yerden çıkarıldığında babasının karşısına getirildi. Rakip ailenin lideri, yaşlı adamı kendi suçlarını itiraf etmeye zorlamak istiyordu. Babası direndiğinde onu öldürmeye karar verdi. Shinkiro'nun önünde iki seçenek vardı: babasını kurtarmaya çalışmak ya da hayatta kalmak. Babası gözlerini oğluna çevirdiğinde ondan yardım bekliyordu. Shinkiro ise hareketsiz kaldı... Hayatı boyunca ailesinin ekmeğini yiyen o beceriksiz, değersiz herifi kurtarmayı reddetti ve gözlerine öylece baktı.</p>
+<p class="line">Babası öldürüldü.</p>
+<p>Shinkiro kaçmayı başardı; fakat bu olayın ardından zihninde bir düşünce daha kök saldı. İnsanlar en zor anlarında bile kendi hayatlarını korumak için başkalarının kendilerini kurtarmasını bekliyordu. Babası hayatı boyunca gücünü, servetini ve nüfuzunu adaletin üstünde tutmuştu. Sonunda bütün bunlar elinden alınmıştı. Mirage, babasının ölümüne üzülüp üzülmediğini kendisine sormadı. Bunun yerine o gece yaşananları bir sonuç zinciri olarak değerlendirdi...</p>
+<p class="line">Babası ölmeliydi, çünkü Shinkiro yaşamalıydı...</p>
+<p>Ailesi kendi sırlarının bedelini ödemişti ve adalet, bir kez daha güçlü olanın elinde şekillenmişti. Shinkiro'nun içindeki boşluk o anda devasa şekilde büyüyüp onu bugünkü ruhsuz hâline getirdi... Ayrıca artık o boşluğu doldurabilecek bir amaç bulmuştu. Bir daha hiçbir düzenin, hiçbir insanın ve hiçbir soyun adaletin üzerinde durmasına izin vermeyecekti. Fakat bunun için önce hayatta kalması gerekiyordu...</p>
+</article>
+
+<article class="chap" id="b4">
+<div class="no">IV</div><h2>Dersten Çıkarılan Sonuç</h2>
+<p>Yaşadığı yerden kaçtıktan sonra Shinkiro, bir süre farklı köylerde sahte kimliklerle yaşadı. Soyadını sakladı, geçmişi hakkında konuşmadı ve karşılaştığı insanları dikkatle gözlemledi. İnsanların çoğu kendilerini tanımak için yıllar harcıyordu. Shinkiro ise başkalarını tanımanın, onları anlamaktan çok daha kolay olduğunu düşünüyordu. Kimin yalnızlıktan korktuğunu, kimin otoriteye ihtiyaç duyduğunu, kimin övgü karşısında gevşediğini kısa sürede fark edebiliyordu. Bir din adamıyla konuşurken inançlı, bir askerle konuşurken disiplinli, çaresiz biriyle karşılaştığında anlayışlı görünüyordu. Bunu bir oyun olarak görmeye bile başlamıştı... İnsanlar çok esnek oyuncaklardı sonuçta.</p>
+<p>On altı yaşında, gece vakti bir kasabada yaşanan saldırıya tanık oldu. İblisler bir köye saldırıyordu. İnsanların bedenlerini paramparça eden, olağanüstü bir hızla hareket eden ve aldıkları yaralara rağmen savaşmayı sürdüren yaratıklar vardı aralarında. Shinkiro, o gece iblislerin varlığını ilk kez gözleriyle gördü.</p>
+<p>Hayatta kalmasını sağlayan şey cesareti değildi. Tehlikeyi fark ettiğinde kaçması, saklanması ve diğer insanların davranışlarını izlemesiydi. Saldırıdan sonra kasabaya gelen avcılar hayatta kalanları sorguladı. Mirage onlara gördüklerini anlattı; ancak kendi geçmişinden tek kelime etmedi. Avcıların arasında, Avcı Birliği ile bağlantılı yaşlı bir savaşçı vardı. Adam Shinkiro'nun korkusunu gizleyişini ve sorulara verdiği ölçülü cevapları fark etti ve ona bir teklifte bulundu. Avcı olmak istiyorsa bunun yalnızca iblislerden nefret etmekle mümkün olmadığını söyledi. İnsanları öldürmenin de bir gerekçesi olabileceğini, bir düşmanı yenmenin onu anlamayı gerektirdiğini anlattı. Birliğin savaşçıları yalnızca kılıç kullanmayı değil, disiplinli yaşamayı, emirleri değerlendirmeyi ve kendi içlerindeki vahşeti kontrol etmeyi öğreniyordu.</p>
+<p>Shinkiro teklifi kabul etti. Çünkü ilk kez karşısında, dünyanın kusurlarını yalnızca konuşarak değil, doğrudan müdahale ederek değiştirmeye çalışan bir topluluk vardı. En azından başlangıçta öyle görünüyordu...</p>
+</article>
+
+<article class="chap" id="b5">
+<div class="no">V</div><h2>Eğitim Arc'ı</h2>
+<p>Onu çağıran yaşlı adamın yanında eğitime katıldığında Shinkiro, diğer avcı adaylarından belirgin biçimde ayrılıyordu. Fiziksel açıdan olağanüstü değildi. İlk aylarda ağır silahları kullanırken zorlanıyor, uzun idmanlarda nefesi kesiliyor ve eğitmeninin karşısında sık sık yeniliyordu. Fakat eksiklerini kabul etmekte zorlanmıyordu. Bir tekniği uygulayamıyorsa tekrar ediyor, bir dövüşü kaybetmişse nedenini araştırıyor, bir emri anlamamışsa onu veren kişinin düşünce biçimini çözmeye çalışıyordu. Diğer adaylar rakiplerini yenmeye odaklanırken Mirage, rakiplerinin nasıl karar verdiğini öğrenmeye çalışıyordu.</p>
+<p>Eğitmenleri onun soğukkanlılığını takdir ediyordu. Ancak bazı avcılar, Shinkiro'nun bir insanın yaralanması karşısında gösterdiği kayıtsızlıktan rahatsızdı. Bir eğitim sırasında genç bir avcı ağır biçimde yaralandığında diğer adaylar yardım etmek için koşmuştu. Shinkiro ise yaralının durumunu gözlemlemiş, kan kaybını durdurmak için gereken malzemeleri istemiş ve ardından eğitime devam edilip edilmeyeceğini sormuştu. Eğitmeni onu kenara çekerek şunu söyledi:</p>
+<p class="line">“Bir savaşçının görevi yalnızca kazanmak değildir. Yanında savaşan insanları da korumaktır. Shinkiro, böyle davranmaya devam edersen ya burada değer görmezsin, ya da nefret edilirsin.”</p>
+<p>Mirage bu sözleri dikkatle dinledi... Ardından tek bir soru sordu:</p>
+<p class="line">“Peki ya korumaya çalıştığınız kişi, daha sonra onlarca masumun ölümüne neden olacaksa?”</p>
+<p>Eğitmeni cevap vermedi...</p>
+<p>Shinkiro için bu, insanların ahlak anlayışındaki temel kusurlardan biriydi. Birini kurtarmak, onun gelecekte yapacağı kötülükleri görmezden gelmek anlamına gelebilirdi. Merhamet, bazen yalnızca sonuçları erteleyen bir karardı. Yine de Mirage, kurallarına uydu. Emirleri sorgulamayı öğrendi; ancak emirleri reddetmenin sonuçlarını da hesapladı. İnsanlarla ilişki kurmayı ihmal etmedi, hatta kısa sürede kendisine güvenen birkaç arkadaş edindi. Onların yanında daha sıcak, daha konuşkan ve zaman zaman şakacı davranabiliyordu. Birlikte yemek yiyor, eğitim sırasında birbirleriyle dalga geçiyor ve antrenmanlardan sonra geleceğe ilişkin hayaller kuruyorlardı. Shinkiro da bu konuşmalara katılıyordu. Ancak diğerleri gelecekte birlikte yaşayacakları günlerden bahsederken o, hangi arkadaşının hangi durumda emirleri sorgulayacağını, hangisinin korku karşısında geri çekileceğini ve hangisinin kendi çıkarını korumak için başkalarını feda edebileceğini düşünüyordu. Onları tanıyordu. Fakat tanımak, onun gözünde değer vermek anlamına gelmiyordu...</p>
+<p>Gel zaman git zaman, eğitimlerin hepsi bittiğinde artık avcı olmak için tamamen hazırdı Mirage...</p>
+<p class="final">Adaleti sağlayacaktı!</p>
+</article>
+</main>
+
+<div class="checker thick"></div>
+<footer>
+  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
+  Shinkiro Kaibutsu · Mirage · RP karakter hikâyesi
+</footer>
+
+<script>
+/* ---- Müzik: kod ile üretilen karanlık Japon ambiyansı (ses dosyası gerekmez) ---- */
+let ctx, master, timer, on = false;
+const scale = [0,1,5,7,8]; // hirajoshi
+function start(){
+  if(!ctx){
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    const fb = ctx.createGain(); fb.gain.value = .45;
+    const dl = ctx.createDelay(2); dl.delayTime.value = .55;
+    dl.connect(fb); fb.connect(dl); dl.connect(master);
+    const lp = ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value = 500; lp.connect(master);
+    [55,82.6,110.3].forEach((f,i)=>{ // drone
+      const o = ctx.createOscillator(); o.type = i? "sine":"sawtooth"; o.frequency.value = f;
+      const g = ctx.createGain(); g.gain.value = i? .10:.035; o.connect(g); g.connect(lp); o.start();
+      const l = ctx.createOscillator(); l.frequency.value = .05+i*.03;
+      const lg = ctx.createGain(); lg.gain.value = 1.5; l.connect(lg); lg.connect(o.detune); l.start();
+    });
+    const n = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate), d = n.getChannelData(0); // rüzgâr
+    for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+    const ns = ctx.createBufferSource(); ns.buffer = n; ns.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value = 380; bp.Q.value = 3;
+    const ng = ctx.createGain(); ng.gain.value = .05; ns.connect(bp); bp.connect(ng); ng.connect(master); ns.start();
+    ctx.pluck = (freq)=>{ // koto benzeri tel sesi
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+3);
+      o.connect(g); g.connect(master); g.connect(dl); o.start(t); o.stop(t+3.2);
+    };
+  }
+  ctx.resume(); on = true;
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.linearRampToValueAtTime(.7, ctx.currentTime+3);
+  const next = ()=>{
+    if(!on) return;
+    const deg = scale[Math.floor(Math.random()*5)], oct = Math.random()<.35? 2:1;
+    ctx.pluck(220*Math.pow(2,deg/12)*oct);
+    timer = setTimeout(next, 1800+Math.random()*4200);
+  };
+  next();
+}
+function stop(){
+  on = false; clearTimeout(timer);
+  master.gain.linearRampToValueAtTime(0, ctx.currentTime+1);
+}
+const btn = document.getElementById("mus");
+function sync(){ btn.setAttribute("aria-pressed", on); btn.textContent = "Müzik: " + (on? "açık":"kapalı"); }
+btn.onclick = ()=>{ on? stop(): start(); sync(); };
+
+/* ---- Giriş: kareli atkı ekranı süpürür ---- */
+const gate = document.getElementById("gate"), scarf = document.getElementById("scarf");
+function enter(){
+  start(); sync(); scarf.classList.add("go");
+  setTimeout(()=>{ gate.style.display = "none"; }, 750);
+  setTimeout(()=>{ scarf.style.display = "none"; }, 1600);
+}
+gate.onclick = enter;
+gate.onkeydown = e=>{ if(e.key==="Enter"||e.key===" ") enter(); };
+gate.focus();
+</script>
+</body>
+</html>
